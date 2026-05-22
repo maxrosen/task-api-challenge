@@ -55,11 +55,13 @@ QA has reported three issues. Reproduce each one, then fix it.
 
 ---
 
-## Part 2 — Add a new endpoint (~15 min)
+## Part 2 — Add a priority field and an endpoint to use it (~15 min)
 
-Product wants a quick stats view for the dashboard:
+Product wants every task to have a priority level. Implement this in three steps:
 
-- `GET /tasks/stats` → `{ "total": 5, "completed": 2, "pending": 3 }`
+1. **Update the schema.** Add a `priority` column to the `tasks` table. It must be one of `"low"`, `"medium"`, or `"high"`, and default to `"medium"` when not provided. The existing seed data should still load without errors.
+2. **Accept it on create.** Update `POST /tasks` so callers can optionally include a `priority` field in the request body. Reject invalid values with `400 Bad Request`.
+3. **Add a new endpoint.** `GET /tasks/by-priority/:level` should return all tasks at that priority level. Return `400 Bad Request` if `:level` isn't one of the three valid values.
 
 ---
 
@@ -89,8 +91,21 @@ curl -X POST -H "Content-Type: application/json" \
 curl -i -X POST -H "Content-Type: application/json" \
   -d '{}' http://localhost:3000/tasks
 
-# Stats (your new endpoint)
-curl http://localhost:3000/tasks/stats
+# Create with a priority
+curl -X POST -H "Content-Type: application/json" \
+  -d '{"title":"Urgent task","priority":"high"}' \
+  http://localhost:3000/tasks
+
+# Create with an invalid priority — should be 400
+curl -i -X POST -H "Content-Type: application/json" \
+  -d '{"title":"Bad","priority":"urgent"}' \
+  http://localhost:3000/tasks
+
+# List by priority (your new endpoint)
+curl http://localhost:3000/tasks/by-priority/high
+
+# Invalid priority level — should be 400
+curl -i http://localhost:3000/tasks/by-priority/urgent
 ```
 
 The `-i` flag prints the HTTP status, which is helpful for verifying 404 / 400 responses.
