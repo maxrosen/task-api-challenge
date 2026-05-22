@@ -1,0 +1,5 @@
+node_modules/
+SOLUTIONS.md
+.replit
+.DS_Store
+*.log
