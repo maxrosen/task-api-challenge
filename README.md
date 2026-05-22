@@ -7,6 +7,18 @@ Welcome! You've inherited a small REST API for managing tasks, written by anothe
 
 ---
 
+## Getting started
+
+1. From this repo on GitHub, click the green **Code** button → **Codespaces** tab → **Create codespace on main**.
+2. Wait about 45 seconds while the environment boots and dependencies install automatically.
+3. In the Codespace terminal, run:
+   ```bash
+   npm start
+   ```
+4. A notification will appear that port 3000 has been forwarded. You can either open the forwarded URL in a new browser tab, or test the API directly from the same Codespace terminal with `curl` (examples below).
+
+---
+
 ## The API
 
 A task has this shape:
